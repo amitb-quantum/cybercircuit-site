@@ -30,6 +30,37 @@ a{color:var(--blue)}
 .site-footer a{color:var(--faint)}
 main{display:block}
 
+/* ---------- founder profile ---------- */
+.founder-profile__grid{
+  display:grid;
+  grid-template-columns:minmax(0,16rem) minmax(0,1fr);
+  grid-template-areas:"portrait identity" "portrait bio";
+  grid-template-rows:auto 1fr;
+  gap:16px clamp(24px,4vw,52px);
+  align-items:start;
+  margin-top:24px;
+}
+.founder-profile__identity{grid-area:identity}
+.founder-profile__identity h3{margin:0 0 4px;color:var(--ink);font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.02em}
+.founder-profile .founder-profile__identity .founder-profile__role{margin:0 0 6px;color:var(--ink);font-weight:600}
+.founder-profile .founder-profile__identity .founder-profile__specialties{margin:0;color:var(--muted);font-size:.92rem}
+.founder-profile__portrait{grid-area:portrait;display:block;width:100%;height:auto;border-radius:10px;background:var(--panel)}
+.founder-profile__bio{grid-area:bio;min-width:0}
+.founder-profile__bio p{margin:0 0 14px;max-width:46em}
+.founder-profile__links{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:12px 0 0;padding:0}
+.founder-profile__links a{display:inline-block;padding:4px 0;font-weight:600;text-underline-offset:3px}
+.founder-profile__links a:hover{color:var(--blue-deep)}
+.founder-profile__links a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:42rem){
+  .founder-profile__grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"identity" "portrait" "bio";
+    grid-template-rows:auto;
+    margin-top:18px;
+  }
+  .founder-profile__portrait{max-width:10.5rem}
+}
+
 /* ================= HOME (ported from Squarespace code block) ================= */
 .cc-home{font-family:var(--font);color:var(--body);line-height:1.6;background:#ffffff}
 .cc-home .cc-wrap{max-width:1180px;margin:0 auto;padding:0 32px}
